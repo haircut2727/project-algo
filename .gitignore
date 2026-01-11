@@ -1,0 +1,12 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.log
+notification_service.log
+
+# IDE
+.vscode/
+.idea/

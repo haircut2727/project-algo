@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: notification-service
+    restart: unless-stopped
+    volumes:
+      # Монтируем .env файл для конфигурации
+      - ./.env:/app/.env:ro
+      # Монтируем директорию для логов (опционально)
+      - ./logs:/app/logs
+    environment:
+      - TZ=Europe/Moscow
+    # Если нужно подключиться к n8n БД, раскомментируйте:
+    # depends_on:
+    #   - n8n-db
+    # networks:
+    #   - notification-network
+
+# Раскомментируйте если нужно подключение к n8n PostgreSQL:
+# services:
+#   n8n-db:
+#     image: postgres:15
+#     environment:
+#       POSTGRES_DB: n8n
+#       POSTGRES_USER: n8n_user
+#       POSTGRES_PASSWORD: n8n_password
+#     volumes:
+#       - n8n-db-data:/var/lib/postgresql/data
+#     networks:
+#       - notification-network
+#
+# volumes:
+#   n8n-db-data:
+#
+# networks:
+#   notification-network:
