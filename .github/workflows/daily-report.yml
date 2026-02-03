@@ -3,7 +3,7 @@
 on:
   schedule:
     # Запуск каждый день в 9:00 MSK (6:00 UTC)
-    - cron: '0 6 * * *'
+    - cron: '0 5 * * *'
   workflow_dispatch:  # Позволяет запускать вручную
 
 jobs:
